@@ -90,15 +90,16 @@ def search_adzuna_jobs(
             return cached_data
 
     endpoint_url = f"https://api.adzuna.com/v1/api/jobs/{clean_country}/search/1"
-    request_params = {
+    request_params: Dict[str, Any] = {
         "app_id": app_id,
         "app_key": app_key,
         "what": role_query,
-        "where": location,
         "max_days_old": max_days_old,
         "results_per_page": capped_results,
         "content-type": "application/json",
     }
+    if location and location.strip():
+        request_params["where"] = location.strip()
 
     try:
         response = requests.get(endpoint_url, params=request_params, timeout=15)

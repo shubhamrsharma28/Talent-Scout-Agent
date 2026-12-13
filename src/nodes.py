@@ -38,7 +38,7 @@ def _get_llm(temperature: float = 0.1) -> ChatGoogleGenerativeAI:
 def intake_and_clarify_node(state: AgentState) -> Dict[str, Any]:
     """Parse the raw hiring request and decide if clarification is needed."""
     llm = _get_llm(temperature=0.0)
-    structured_checker = llm.with_structured_output(ClarificationCheck)
+    structured_checker = llm.with_structured_output(ClarificationCheck).with_retry(stop_after_attempt=2)
 
     raw_request = state.get("raw_request", "")
     user_clarifications = state.get("user_clarifications")
@@ -57,7 +57,8 @@ def intake_and_clarify_node(state: AgentState) -> Dict[str, Any]:
     2. Otherwise, check if the role OR location is overly broad/ambiguous:
        - Example ambiguous: "Engineer, Texas" -> "Engineer" could be Software, Mechanical, Civil, or Electrical; "Texas" is a huge state vs a specific city like Austin/Dallas. Set is_clear=False and ask 1 to 3 concise, targeted questions.
        - Example clear: "Data Analyst, Bangalore" or "Senior Python Developer, London" -> Set is_clear=True and leave questions empty.
-    3. Infer the 2-letter Adzuna country_code ('in', 'us', 'gb', 'ca', 'au', 'de', 'sg') and 3-letter currency ('INR', 'USD', 'GBP', etc.).
+    3. Extract optional `seniority` (e.g., Junior, Mid-level, Senior) and `work_mode` (Remote, Hybrid, On-site) if stated in the request.
+    4. Infer the 2-letter Adzuna country_code ('in', 'us', 'gb', 'ca', 'au', 'de', 'sg') and 3-letter currency ('INR', 'USD', 'GBP', etc.).
     """
 
     result: ClarificationCheck = structured_checker.invoke(prompt)
@@ -65,6 +66,8 @@ def intake_and_clarify_node(state: AgentState) -> Dict[str, Any]:
     return {
         "role": result.normalized_role,
         "location": result.normalized_location,
+        "seniority": result.seniority or state.get("seniority"),
+        "work_mode": result.work_mode or state.get("work_mode"),
         "country_code": result.country_code.lower(),
         "currency": state.get("currency") or result.currency.upper(),
         "is_clear": result.is_clear,
@@ -86,16 +89,16 @@ def human_clarification_node(state: AgentState) -> Dict[str, Any]:
         }
     )
 
-    # Re-evaluate role & location using the user's clarification reply
     llm = _get_llm(temperature=0.0)
-    structured_checker = llm.with_structured_output(ClarificationCheck)
+    structured_checker = llm.with_structured_output(ClarificationCheck).with_retry(stop_after_attempt=2)
 
     resolution_prompt = f"""
     Original Request: "{state.get('raw_request', '')}"
     Questions Asked: {questions}
     User's Answers: "{user_reply}"
 
-    Combine the original request with the user's answers into a clean normalized_role, normalized_location, country_code, and currency. Set is_clear=True.
+    Combine the original request with the user's answers into a clean normalized_role, normalized_location, seniority, work_mode, country_code, and currency.
+    If the user's answer is still vague or non-committal, choose the most standard industry default (for example, 'Software Engineer' for generic 'Engineer', or the largest tech hub in the stated region) so the search can proceed cleanly. Always set is_clear=True.
     """
     resolved: ClarificationCheck = structured_checker.invoke(resolution_prompt)
 
@@ -105,6 +108,8 @@ def human_clarification_node(state: AgentState) -> Dict[str, Any]:
     return {
         "role": resolved.normalized_role,
         "location": resolved.normalized_location,
+        "seniority": resolved.seniority or state.get("seniority"),
+        "work_mode": resolved.work_mode or state.get("work_mode"),
         "country_code": resolved.country_code.lower(),
         "currency": state.get("currency") or resolved.currency.upper(),
         "user_clarifications": str(user_reply),
