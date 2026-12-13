@@ -1,0 +1,65 @@
+{
+  "request_metadata": {
+    "raw_request": "Data Analyst, Bangalore",
+    "resolved_role": "Data Analyst",
+    "resolved_location": "Bangalore",
+    "seniority": null,
+    "work_mode": null,
+    "currency": "INR",
+    "clarifying_questions_asked": [],
+    "user_clarification_answer": null,
+    "total_postings_analyzed": 50,
+    "retries_used": 0
+  },
+  "market_brief": {
+    "summary": "Demand for Data Analysts in Bangalore is strong with 50 deduplicated active postings driven by end-of-quarter hiring surges across multinational corporations and captive centers. Compensation features a median annual salary of INR 1,450,000 based on a 10.0% disclosure rate, with a middle 50 percent range between INR 1,100,000 and INR 1,600,000. Talent availability spans standard to senior profiles with high demand for core technical skills like SQL and Python.",
+    "insights": [
+      {
+        "finding": "SQL / PL-SQL is the most heavily requested technical skill, appearing in 26 out of 50 postings.",
+        "confidence": "High",
+        "supporting_postings_count": 26
+      },
+      {
+        "finding": "General data analysis and analytics competencies are explicitly emphasized across 18 postings.",
+        "confidence": "High",
+        "supporting_postings_count": 18
+      },
+      {
+        "finding": "Python programming capability is required in 11 postings, reflecting moderate-to-high technical expectations for the role.",
+        "confidence": "Medium",
+        "supporting_postings_count": 11
+      },
+      {
+        "finding": "Power BI expertise is featured across 10 postings, highlighting strong business intelligence reporting requirements.",
+        "confidence": "Medium",
+        "supporting_postings_count": 10
+      },
+      {
+        "finding": "Salary disclosure is available in 5 out of 50 postings, representing a 10.0% disclosure rate with a median annual salary of INR 1,450,000.",
+        "confidence": "Medium",
+        "supporting_postings_count": 5
+      }
+    ],
+    "recommendations": {
+      "suggested_job_title": "Data Analyst",
+      "salary_band": "INR 1,100,000 - 1,600,000 annual (Middle 50% range)",
+      "top_skills_to_lead_with": [
+        "SQL / PL-SQL",
+        "Data Analysis / Analytics",
+        "Python",
+        "Power BI",
+        "Data Governance / Data Management",
+        "Business Intelligence / BI",
+        "ETL / Data Pipelines"
+      ]
+    },
+    "hiring_outlook": "Competitive",
+    "hiring_outlook_reason": "High demand and active end-of-quarter hiring surges paired with moderate salary disclosure make attracting top talent competitive.",
+    "run_notes": [
+      "Clarifying questions asked & user answers: None specified for this automated brief run.",
+      "Total postings analysed: 50 deduplicated postings for Data Analyst in Bangalore.",
+      "Search retries and broadening: 0 of 2 search retries used.",
+      "Salary and data assumptions: Salary figures derived from 5 disclosed postings (10.0% disclosure percentage) denominated in INR on an annual basis."
+    ]
+  }
+}

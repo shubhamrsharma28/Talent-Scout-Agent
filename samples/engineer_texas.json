@@ -1,0 +1,62 @@
+{
+  "request_metadata": {
+    "raw_request": "Engineer, Texas",
+    "resolved_role": "Backend Software Engineer",
+    "resolved_location": "Austin, Texas",
+    "seniority": "Mid-level",
+    "work_mode": null,
+    "currency": "USD",
+    "clarifying_questions_asked": [
+      "What specific type of engineer are you looking for (e.g., Software, Mechanical, Civil)?",
+      "Which city or region in Texas would you like to target?"
+    ],
+    "user_clarification_answer": "Backend Software Engineer, Austin, Texas, mid-level",
+    "total_postings_analyzed": 15,
+    "retries_used": 0
+  },
+  "market_brief": {
+    "summary": "The Austin, Texas market for Backend Software Engineers demonstrates strong demand with 15 analyzed postings all featuring 100 percent salary disclosure. Compensation is highly competitive, featuring a median annual salary of 167500.0 USD and a middle 50 percentage range spanning from 119234.52 to 203286.6 USD.",
+    "insights": [
+      {
+        "finding": "All 15 collected postings fully disclose compensation data, yielding a median annual salary of 167500.0 USD with a broad pay spread between 105085.6 and 227492.64 USD.",
+        "confidence": "High",
+        "supporting_postings_count": 15
+      },
+      {
+        "finding": "AI, Machine Learning, and Generative AI represent the most prominent technical domain, appearing across 6 postings from employers like Visa, Trend Micro, and Oracle.",
+        "confidence": "Medium",
+        "supporting_postings_count": 6
+      },
+      {
+        "finding": "Cloud, Distributed Systems, and Platform Engineering are highlighted in 5 postings, emphasizing infrastructure scalability.",
+        "confidence": "Medium",
+        "supporting_postings_count": 5
+      },
+      {
+        "finding": "FinTech, Crypto, and Financial Services form a major industry vertical with strong representation across 3 postings from Coinbase, Visa, and Self Financial.",
+        "confidence": "Low",
+        "supporting_postings_count": 3
+      }
+    ],
+    "recommendations": {
+      "suggested_job_title": "Senior Backend Software Engineer",
+      "salary_band": "119234.52 - 203286.60 USD annual",
+      "top_skills_to_lead_with": [
+        "AI / Machine Learning",
+        "Cloud / Distributed Systems",
+        "Java / JVM",
+        "Security / Cybersecurity",
+        "SQL / Databases",
+        "FinTech / Payments"
+      ]
+    },
+    "hiring_outlook": "Competitive",
+    "hiring_outlook_reason": "High salary benchmarks and heavy enterprise focus on specialized domains like AI and distributed systems create intense competition for top engineering talent.",
+    "run_notes": [
+      "Clarification Q&A -> Questions: ['What specific type of engineer are you looking for (e.g., Software, Mechanical, Civil)?', 'Which city or region in Texas would you like to target?'] | Answers: Backend Software Engineer, Austin, Texas, mid-level",
+      "Total postings analyzed: 15",
+      "Search retries used: 0 of 2",
+      "Salary assumptions: 100 percent disclosure across 15 postings using USD currency on an annual basis."
+    ]
+  }
+}

@@ -24,10 +24,9 @@ BATCH_SIZE = 100
 
 def _get_llm(temperature: float = 0.1) -> ChatGoogleGenerativeAI:
     """Initialize Gemini model with free-tier friendly defaults."""
-    model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     return ChatGoogleGenerativeAI(
         model=model_name,
-        temperature=temperature,
     )
 
 
